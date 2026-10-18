@@ -1,0 +1,14 @@
+name: release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  skill:
+    uses: Robertosoftware/skills-marketplace/.github/workflows/generate-skill.yml@main
+    with:
+      library: lib-a
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      MARKETPLACE_TOKEN: ${{ secrets.MARKETPLACE_TOKEN }}
